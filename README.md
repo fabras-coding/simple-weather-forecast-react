@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Weather Frontend
+
+A simple weather application built with Next.js, React, and Tailwind CSS.
+
+The app lets users enter a city name, requests weather data from a backend API, and displays temperature, wind speed, and an icon based on weather code.
+
+## Features
+
+- Search weather by city name
+- Display current temperature (Celsius)
+- Display wind speed (km/h)
+- Show weather icon based on weather code mapping
+- Smooth result animation with Framer Motion
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- Biome (lint/format)
+- Framer Motion
+
+## Project Structure
+
+```text
+src/
+	app/
+		page.tsx
+		components/
+			WeatherForm.tsx
+			WeatherResult.tsx
+	utils/
+		weatherIcons.ts
+```
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+- A running weather backend API at:
+
+```text
+http://localhost:5278/weather?city=<city-name>
+```
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Type a city name and click "Get Weather".
 
-## Learn More
+## Expected API Response
 
-To learn more about Next.js, take a look at the following resources:
+The frontend expects JSON in the following format:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+	"city": "Sao Paulo",
+	"temperature": 23.4,
+	"windSpeed": 15.2,
+	"weatherCode": 3
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Available Scripts
 
-## Deploy on Vercel
+- `npm run dev` - run Next.js in development mode
+- `npm run build` - create a production build
+- `npm run start` - start the production server
+- `npm run lint` - run Biome checks
+- `npm run format` - format code with Biome
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The API URL is currently hardcoded in the frontend to `http://localhost:5278`.
+- If your backend runs on a different host/port, update the fetch URL in `src/app/components/WeatherForm.tsx`.
