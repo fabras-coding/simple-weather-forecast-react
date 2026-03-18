@@ -8,5 +8,5 @@ export function getWeatherIcon(code: number) {
   if (code >= 80 && code <= 82) return "🌦️"; // Rain showers
   if (code >= 95) return "⛈️"; // Thunderstorm
 
-  return "🌡️"; // fallback
+  return "😐"; // fallback
 }
