@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { WeatherResponse } from "../types/weather";
-import WeatherResult from "./WeatherResult";
+import WeatherResultServer from "./WeatherResultServer";
 
 
 
@@ -12,7 +12,7 @@ export default function WeatherForm() {
     const [weather, setWeather] = useState<WeatherResponse | null>(null);
 
     async function fetchWeather() {
-        const response = await fetch(`http://localhost:5278/weather?city=${encodeURIComponent(city)}`);
+        const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
 
         const data: WeatherResponse = await response.json();
         setWeather(data);
@@ -38,7 +38,7 @@ export default function WeatherForm() {
             {/* Results - wider for forecast */}
             {weather && (
                 <div className="w-full max-w-5xl mx-auto">
-                    <WeatherResult
+                    <WeatherResultServer
                         city={weather.city}
                         temperature={weather.temperature}
                         windSpeed={weather.windSpeed}
